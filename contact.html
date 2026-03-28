@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Aya Ayman</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-black: #050505;
+            --main-purple: #8a2be2;
+            --light-purple: #bc13fe;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-black);
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+            /* خلفية متدرجة متناسقة مع باقي الموقع */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(188, 19, 254, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: rgba(5, 5, 5, 0.8) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--main-purple) !important;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin-left: 20px;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--main-purple) !important;
+        }
+
+        /* --- Contact Section --- */
+        .contact-wrapper {
+            padding: 100px 0;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 30px; /* تصميم دائري احترافي */
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .contact-card h2 {
+            font-weight: 900;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* --- Form Styling --- */
+        .form-label {
+            color: var(--main-purple);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            color: #fff;
+            padding: 12px 20px;
+            transition: 0.4s;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--main-purple);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+            color: #fff;
+            outline: none;
+        }
+
+        .btn-send {
+            background: var(--main-purple);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            width: 100%;
+            margin-top: 15px;
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.3);
+        }
+
+        .btn-send:hover {
+            background: var(--light-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.5);
+        }
+
+        .btn-send:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        /* Success Message Animation */
+        .success-box {
+            background: rgba(20, 164, 77, 0.1);
+            border: 1px solid #14a44d;
+            color: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .contact-card { padding: 30px 20px; width: 95%; }
+            .contact-card h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MY<span style="color: #fff;">PORTFOLIO</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutme.html">About Me</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">My Projects</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact Me</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Form Container -->
+    <div class="container contact-wrapper">
+        <div class="contact-card">
+            <h2>Send <span style="color: var(--main-purple);">Message</span></h2>
+            
+            <form id="contactForm">
+                <div class="mb-4">
+                    <label class="form-label">Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="Aya Ayman" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="example@mail.com" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label">Message</label>
+                    <textarea id="message" class="form-control" rows="4" placeholder="How can I help you?" required></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn" class="btn btn-send">
+                    Send Now <i class="fas fa-paper-plane ms-2"></i>
+                </button>
+            </form>
+            
+            <!-- Success/Error Messages go here -->
+            <div id="formStatus"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Integration -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const formStatus = document.getElementById('formStatus');
+            const submitBtn = document.getElementById('submitBtn');
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // منع الصفحة من التحديث
+
+                // جلب البيانات من الفورم
+                const nameValue = document.getElementById('name').value;
+
+                // 1. تغيير حالة الزر إلى "جاري الإرسال"
+                const originalContent = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status"></span> Sending...`;
+
+                // 2. محاكاة عملية إرسال (Fake API Call) لمدة ثانيتين
+                setTimeout(() => {
+                    // إعادة الزر لوضعه الطبيعي
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalContent;
+
+                    // 3. إظهار رسالة النجاح بشكل احترافي
+                    formStatus.innerHTML = `
+                        <div class="success-box">
+                            <i class="fas fa-check-circle mb-2" style="font-size: 1.2rem;"></i><br>
+                            Thank you, <b>${nameValue}</b>! Your message has been sent successfully.
+                        </div>
+                    `;
+
+                    // 4. تفريغ الحقول بعد الإرسال
+                    contactForm.reset();
+
+                    // إخفاء الرسالة بعد 5 ثوانٍ
+                    setTimeout(() => {
+                        formStatus.innerHTML = '';
+                    }, 5000);
+
+                }, 2000); 
+            });
+        });
+    </script>
+</body>
+</html>

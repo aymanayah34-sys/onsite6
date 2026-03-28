@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Aya Ayman</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* المتغيرات الأساسية */
+        :root {
+            --dark-bg: #050505;
+            --main-purple: #8a2be2;
+            --light-purple: #bc13fe;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+            /* خلفية متدرجة ثابتة */
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(188, 19, 254, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* --- نـاف بـار احترافي --- */
+        .navbar {
+            background: rgba(5, 5, 5, 0.8) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 18px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--main-purple) !important;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: var(--main-purple) !important;
+        }
+
+        /* --- قسم المعلومات الشخصية --- */
+        .profile-section {
+            padding: 100px 0 60px;
+        }
+
+        /* تنسيق الصورة الشخصية بشكل "خرافي" */
+        .img-box {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 3px solid var(--main-purple);
+            position: relative;
+            z-index: 2;
+            background: #111;
+        }
+
+        /* تأثير التوهج خلف الصورة */
+        .img-box::before {
+            content: '';
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            top: -5%;
+            left: -5%;
+            background: var(--main-purple);
+            filter: blur(40px);
+            opacity: 0.3;
+            z-index: 1;
+            border-radius: 50%;
+        }
+
+        /* حل مشكلة الايرور في تلوين النص */
+        .about-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #ffffff; /* لون أساسي أبيض */
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(138, 43, 226, 0.5); /* بديل للجرادينت يعطي فخامة */
+        }
+
+        .highlight {
+            color: var(--light-purple); /* تمييز الاسم باللون البنفسجي صريح */
+        }
+
+        .about-p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        /* --- كروت المهارات --- */
+        .skill-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 25px;
+            transition: 0.4s;
+            text-align: center;
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            background: rgba(138, 43, 226, 0.08);
+            border-color: var(--main-purple);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            color: var(--main-purple);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h4 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        /* أشرطة المهارات الرفيعة */
+        .skill-progress {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--main-purple), var(--light-purple));
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--main-purple);
+        }
+
+        /* أنيميشن */
+        .animate-up {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .about-title { font-size: 2.5rem; text-align: center; }
+            .about-p { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MY<span style="color:white">PORTFOLIO</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="aboutme.html">About Me</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">My Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Me</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Info -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-5 mb-5 mb-md-0 animate-up">
+                    <div class="img-box">
+                        <!-- صورتك هنا -->
+                        <img src="main.png" alt="Aya Ayman">
+                    </div>
+                </div>
+                <div class="col-md-7 animate-up">
+                    <h2 class="about-title">I am <span class="highlight">AYA AYMAN</span></h2>
+                    <p class="about-p">
+                        I am a passionate Developer and Designer. I focus on creating clean, professional, and user-friendly interfaces. I am always striving to enhance my coding skills and stay updated with the latest technologies to deliver high-quality work.
+                    </p>
+                    <div class="mt-4">
+                        <a href="contact.html" class="btn btn-outline-light rounded-pill px-4">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="pb-5">
+        <div class="container">
+            <h3 class="text-center mb-5 animate-up" style="font-weight: 800;">MY <span style="color: var(--main-purple);">SKILLS</span></h3>
+            <div class="row g-4">
+                <!-- Java Card -->
+                <div class="col-md-4 animate-up">
+                    <div class="skill-card">
+                        <i class="fab fa-java skill-icon"></i>
+                        <h4>JAVA</h4>
+                        <p>Mastering core programming concepts and OOP logic.</p>
+                        <div class="skill-progress">
+                            <div class="skill-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bootstrap Card -->
+                <div class="col-md-4 animate-up">
+                    <div class="skill-card">
+                        <i class="fab fa-bootstrap skill-icon"></i>
+                        <h4>BOOTSTRAP</h4>
+                        <p>Building professional, fully responsive web layouts.</p>
+                        <div class="skill-progress">
+                            <div class="skill-fill" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- CSS Card -->
+                <div class="col-md-4 animate-up">
+                    <div class="skill-card">
+                        <i class="fab fa-css3-alt skill-icon"></i>
+                        <h4>CSS3</h4>
+                        <p>Designing modern, attractive, and animated interfaces.</p>
+                        <div class="skill-progress">
+                            <div class="skill-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
